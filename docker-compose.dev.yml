@@ -1,0 +1,13 @@
+version: '3.8'
+services:
+  angular-app:
+    container_name: myapp-angular-app
+    build:
+      context: .
+      dockerfile: docker/dev/angular/Dockerfile
+    ports:
+      - "4200:4200"
+    volumes:
+      - .:/app
+      - /app/node_modules   # Evita pisar los node_modules de Docker
+    command: ng serve --host 0.0.0.0

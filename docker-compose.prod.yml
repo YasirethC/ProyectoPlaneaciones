@@ -1,0 +1,9 @@
+version: '3.8'
+services:
+  angular-prod:
+    container_name: myapp-angular-prod
+    build:
+      context: .
+      dockerfile: docker/prod/angular/Dockerfile
+    ports:
+      - "80:80"
